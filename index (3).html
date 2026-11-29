@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evora Events | Weddings, Corporate Events & Celebrations</title>
+  <meta name="description" content="Evora Events plans weddings, corporate conferences, birthdays and private celebrations from first idea to final goodbye.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top">Evora<span>Events</span></a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    <nav id="nav" class="nav">
+      <a href="#services">Services</a>
+      <a href="#process">How it works</a>
+      <a href="#events">Our events</a>
+      <a href="#packages">Packages</a>
+      <a href="#stories">Stories</a>
+      <a class="btn btn-small" href="#contact">Book a consultation</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Your event, planned down to the last candle.</h1>
+        <p class="lead">Evora designs and runs weddings, conferences, launches and family celebrations. One planner, one budget, no surprises on the day.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#contact">Get a free quote</a>
+          <a class="btn btn-ghost" href="#events">See recent events</a>
+        </div>
+        <ul class="hero-stats">
+          <li><strong data-count="850">0</strong> events delivered</li>
+          <li><strong data-count="12">0</strong> years planning</li>
+          <li><strong data-count="98" data-suffix="%">0</strong> clients rebook</li>
+        </ul>
+      </div>
+
+      <aside class="estimator" aria-labelledby="est-title">
+        <h2 id="est-title">Quick budget estimate</h2>
+        <p class="muted">Get a rough figure in ten seconds. Final quotes follow your consultation.</p>
+        <label for="est-type">Event type</label>
+        <select id="est-type">
+          <option value="180">Wedding</option>
+          <option value="95">Corporate event</option>
+          <option value="70">Birthday party</option>
+          <option value="120">Product launch</option>
+          <option value="85">Private dinner</option>
+        </select>
+        <label for="est-guests">Guests: <output id="est-guests-out">100</output></label>
+        <input type="range" id="est-guests" min="10" max="500" step="10" value="100">
+        <label class="check"><input type="checkbox" id="est-decor"> Premium decor and lighting</label>
+        <label class="check"><input type="checkbox" id="est-photo"> Photo and video coverage</label>
+        <div class="est-result" aria-live="polite">
+          <span>Estimated budget</span>
+          <strong id="est-total">$0</strong>
+        </div>
+        <a class="btn btn-block" href="#contact" id="est-cta">Request this quote</a>
+      </aside>
+    </section>
+
+    <section class="section" id="services">
+      <div class="section-head">
+        <h2>What we plan</h2>
+        <p>Pick a single service or hand us the whole event.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card"><h3>Weddings</h3><p>Venue, vendors, decor, guest flow and the run-of-show on the day, handled by a dedicated planner.</p></article>
+        <article class="card"><h3>Corporate events</h3><p>Conferences, offsites, galas and award nights with registration, AV and speaker logistics.</p></article>
+        <article class="card"><h3>Private celebrations</h3><p>Birthdays, anniversaries and family gatherings that feel personal, not catalogue-made.</p></article>
+        <article class="card"><h3>Product launches</h3><p>Press-ready staging, guest lists and live-stream setups for brands going public.</p></article>
+        <article class="card"><h3>Catering and menus</h3><p>Tasting sessions, dietary planning and service staff from our vetted caterers.</p></article>
+        <article class="card"><h3>Decor and lighting</h3><p>Concept boards, florals, staging and lighting built around your theme and venue.</p></article>
+      </div>
+    </section>
+
+    <section class="section tinted" id="process">
+      <div class="section-head">
+        <h2>How planning works</h2>
+        <p>Four steps from first call to the final thank-you.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Consultation</h3><p>A free 30-minute call to hear your vision, date and budget.</p></li>
+        <li><h3>Proposal</h3><p>A itemised plan with venue options, vendors and a clear timeline within 5 days.</p></li>
+        <li><h3>Preparation</h3><p>We book, coordinate and rehearse. You get a shared checklist and weekly updates.</p></li>
+        <li><h3>Event day</h3><p>Our on-site team runs everything so you can be a guest at your own event.</p></li>
+      </ol>
+    </section>
+
+    <section class="section" id="events">
+      <div class="section-head">
+        <h2>Recent and upcoming events</h2>
+        <p>Filter by the kind of event you are planning.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter events">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="wedding">Weddings</button>
+        <button class="chip" data-filter="corporate">Corporate</button>
+        <button class="chip" data-filter="private">Private</button>
+      </div>
+      <div class="grid grid-3" id="event-list"></div>
+    </section>
+
+    <section class="section tinted" id="packages">
+      <div class="section-head">
+        <h2>Packages</h2>
+        <p>Starting points. Every package is adjusted to your event.</p>
+      </div>
+      <div class="grid grid-3 packages">
+        <article class="card pack">
+          <h3>Essential</h3>
+          <p class="price">$1,500<span> from</span></p>
+          <ul><li>Planning consultation</li><li>Vendor shortlist</li><li>Day-of coordinator</li><li>Up to 50 guests</li></ul>
+          <a class="btn btn-ghost btn-block" href="#contact" data-pack="Essential">Choose Essential</a>
+        </article>
+        <article class="card pack featured">
+          <span class="badge">Most booked</span>
+          <h3>Signature</h3>
+          <p class="price">$4,800<span> from</span></p>
+          <ul><li>Full planning and budgeting</li><li>Decor and lighting design</li><li>On-site team of 4</li><li>Up to 150 guests</li></ul>
+          <a class="btn btn-block" href="#contact" data-pack="Signature">Choose Signature</a>
+        </article>
+        <article class="card pack">
+          <h3>Grand</h3>
+          <p class="price">$9,500<span> from</span></p>
+          <ul><li>Everything in Signature</li><li>Travel and guest accommodation</li><li>Photo and video team</li><li>Up to 400 guests</li></ul>
+          <a class="btn btn-ghost btn-block" href="#contact" data-pack="Grand">Choose Grand</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="stories">
+      <div class="section-head">
+        <h2>Kind words from clients</h2>
+      </div>
+      <div class="quotes" id="quotes">
+        <figure class="quote active"><blockquote>They handled 240 guests and a rain delay without us noticing a thing.</blockquote><figcaption>Sara and Bilal, wedding</figcaption></figure>
+        <figure class="quote"><blockquote>Our annual summit ran on time for the first time in five years.</blockquote><figcaption>Hina Malik, Operations Director</figcaption></figure>
+        <figure class="quote"><blockquote>My parents' 40th anniversary was exactly what we imagined, and the budget held.</blockquote><figcaption>Usman Tariq, private celebration</figcaption></figure>
+      </div>
+      <div class="dots" id="quote-dots" role="tablist" aria-label="Choose testimonial"></div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="contact-info">
+        <h2>Tell us about your event</h2>
+        <p>Send the details and a planner will reply within one working day with next steps and a consultation time.</p>
+        <ul class="info-list">
+          <li><strong>Email</strong> hello@evoraevents.com</li>
+          <li><strong>Phone</strong> +92 300 000 0000</li>
+          <li><strong>Studio</strong> Gulgasht Colony, Multan</li>
+          <li><strong>Hours</strong> Mon to Sat, 10:00 to 18:00</li>
+        </ul>
+      </div>
+
+      <form id="inquiry-form" class="form" novalidate>
+        <div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" required><small class="error" data-for="name"></small></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><small class="error" data-for="email"></small></div>
+        <div class="field"><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel"><small class="error" data-for="phone"></small></div>
+        <div class="field"><label for="eventType">Event type</label>
+          <select id="eventType" name="eventType" required>
+            <option value="">Choose one</option><option>Wedding</option><option>Corporate event</option><option>Birthday party</option><option>Product launch</option><option>Private dinner</option><option>Other</option>
+          </select><small class="error" data-for="eventType"></small></div>
+        <div class="field"><label for="date">Event date</label><input id="date" name="date" type="date" required><small class="error" data-for="date"></small></div>
+        <div class="field"><label for="guests">Number of guests</label><input id="guests" name="guests" type="number" min="1" max="5000" required><small class="error" data-for="guests"></small></div>
+        <div class="field full"><label for="budget">Budget range (optional)</label>
+          <select id="budget" name="budget"><option value="">Not sure yet</option><option>Under $2,000</option><option>$2,000 to $5,000</option><option>$5,000 to $10,000</option><option>Over $10,000</option></select></div>
+        <div class="field full"><label for="message">What are you planning?</label><textarea id="message" name="message" rows="4" required></textarea><small class="error" data-for="message"></small></div>
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-block full" type="submit" id="submit-btn">Send my request</button>
+        <p class="form-status full" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="brand">Evora<span>Events</span></p>
+    <p>&copy; <span id="year"></span> Evora Events. All rights reserved.</p>
+    <a href="#top">Back to top</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
