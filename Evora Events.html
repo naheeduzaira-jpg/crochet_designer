@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Evora Events | Weddings, Corporate Events & Celebrations</title>
+  <meta name="description" content="Evora Events plans weddings, corporate conferences, birthdays and private celebrations from first idea to final goodbye.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --plum: #2a1b3d;
+  --plum-2: #3d2859;
+  --saffron: #f4a62a;
+  --mist: #f1eef8;
+  --rose: #e8c8d4;
+  --ink: #1f1a29;
+  --muted: #6b6478;
+  --line: #ddd7e8;
+  --white: #fff;
+  --radius: 14px;
+  --font-head: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  --font-body: "DM Sans", "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { font-family: var(--font-body); color: var(--ink); background: var(--white); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, .brand { font-family: var(--font-head); line-height: 1.1; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--saffron); outline-offset: 3px; }
+.skip { position: absolute; left: -999px; background: var(--saffron); padding: 8px 14px; z-index: 100; }
+.skip:focus { left: 8px; top: 8px; }
+
+/* Header */
+.site-header { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; padding: 14px 5vw; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.brand { font-weight: 800; font-size: 1.5rem; text-decoration: none; color: var(--plum); }
+.brand span { color: var(--saffron); margin-left: 2px; }
+.nav { display: flex; align-items: center; gap: 26px; }
+.nav a:not(.btn) { text-decoration: none; font-weight: 500; color: var(--plum); }
+.nav a:not(.btn):hover { color: var(--plum-2); text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--saffron); }
+.nav-toggle { display: none; background: none; border: 0; padding: 10px; cursor: pointer; }
+.nav-toggle span { display: block; width: 24px; height: 2px; background: var(--plum); margin: 6px 0; transition: transform .2s; }
+
+/* Buttons */
+.btn { display: inline-block; background: var(--plum); color: var(--white); padding: 13px 24px; border-radius: 999px; font: 700 1rem var(--font-body); text-decoration: none; border: 2px solid var(--plum); cursor: pointer; transition: background .2s, color .2s, transform .15s; text-align: center; }
+.btn:hover { background: var(--plum-2); }
+.btn:active { transform: scale(.98); }
+.btn-small { padding: 9px 18px; background: var(--saffron); border-color: var(--saffron); color: var(--plum); }
+.btn-small:hover { background: #ffb83f; }
+.btn-ghost { background: transparent; color: var(--plum); }
+.btn-ghost:hover { background: var(--plum); color: var(--white); }
+.btn-block { display: block; width: 100%; }
+.btn[disabled] { opacity: .6; cursor: wait; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; padding: 72px 5vw 88px; background: var(--plum); color: var(--white); position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; width: 520px; height: 520px; right: -140px; top: -180px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, var(--plum-2), transparent 70%); }
+.hero > * { position: relative; }
+.hero h1 { font-size: clamp(2.6rem, 6vw, 4.8rem); font-weight: 800; letter-spacing: -.03em; max-width: 14ch; }
+.lead { font-size: 1.15rem; max-width: 52ch; margin: 22px 0 30px; color: #e3dcef; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.hero .btn { background: var(--saffron); border-color: var(--saffron); color: var(--plum); }
+.hero .btn:hover { background: #ffb83f; }
+.hero .btn-ghost { background: transparent; color: var(--white); border-color: rgba(255,255,255,.5); }
+.hero .btn-ghost:hover { background: var(--white); color: var(--plum); }
+.hero-stats { list-style: none; display: flex; flex-wrap: wrap; gap: 36px; padding: 0; margin-top: 46px; color: #cfc6e0; }
+.hero-stats strong { display: block; font: 800 2.2rem var(--font-head); color: var(--white); }
+
+/* Estimator */
+.estimator { background: var(--white); color: var(--ink); border-radius: 20px; padding: 28px; box-shadow: 0 24px 60px rgba(0,0,0,.28); }
+.estimator h2 { font-size: 1.5rem; color: var(--plum); }
+.muted { color: var(--muted); font-size: .92rem; margin: 6px 0 16px; }
+.estimator label { display: block; font-weight: 700; font-size: .92rem; margin: 14px 0 6px; }
+.estimator label.check { font-weight: 500; display: flex; gap: 10px; align-items: center; margin: 8px 0; }
+.estimator input[type=range] { width: 100%; accent-color: var(--plum); }
+.est-result { display: flex; justify-content: space-between; align-items: baseline; margin: 20px 0 16px; padding: 14px 16px; background: var(--mist); border-radius: 12px; }
+.est-result strong { font: 800 1.9rem var(--font-head); color: var(--plum); }
+
+/* Sections */
+.section { padding: 88px 5vw; }
+.tinted { background: var(--mist); }
+.section-head { max-width: 640px; margin-bottom: 40px; }
+.section-head h2, .contact-info h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -.02em; color: var(--plum); }
+.section-head p { color: var(--muted); margin-top: 10px; font-size: 1.08rem; }
+.grid { display: grid; gap: 22px; }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+.card { background: var(--white); border: 1px solid var(--line); border-left: 5px solid var(--saffron); border-radius: var(--radius); padding: 26px; }
+.tinted .card { background: var(--white); }
+.card h3 { font-size: 1.3rem; color: var(--plum); margin-bottom: 8px; }
+.card p { color: var(--muted); }
+
+/* Steps */
+.steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; counter-reset: step; }
+.steps li { counter-increment: step; padding-top: 18px; border-top: 3px solid var(--plum); }
+.steps li::before { content: counter(step); display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--saffron); color: var(--plum); font: 800 1.1rem var(--font-head); margin-bottom: 14px; }
+.steps h3 { font-size: 1.25rem; color: var(--plum); margin-bottom: 6px; }
+.steps p { color: var(--muted); }
+
+/* Events */
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+.chip { font: 500 .95rem var(--font-body); padding: 9px 18px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--white); cursor: pointer; color: var(--plum); }
+.chip:hover { border-color: var(--plum); }
+.chip.active { background: var(--plum); border-color: var(--plum); color: var(--white); }
+.event { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.event-top { height: 120px; padding: 16px; display: flex; align-items: flex-end; justify-content: space-between; color: var(--white); }
+.event-top.wedding { background: linear-gradient(135deg, #7b3f6e, #c46a8a); }
+.event-top.corporate { background: linear-gradient(135deg, #1f3a5f, #3d6a9c); }
+.event-top.private { background: linear-gradient(135deg, #b5651d, #e8a23a); }
+.event-top .date { font: 800 1.1rem var(--font-head); }
+.event-top .tag { font-size: .8rem; background: rgba(255,255,255,.22); padding: 4px 10px; border-radius: 999px; }
+.event-body { padding: 18px 20px 22px; }
+.event-body h3 { font-size: 1.2rem; color: var(--plum); }
+.event-body p { color: var(--muted); font-size: .95rem; margin-top: 4px; }
+
+/* Packages */
+.pack { border-left: 1px solid var(--line); position: relative; display: flex; flex-direction: column; }
+.pack.featured { border: 2px solid var(--plum); background: var(--white); box-shadow: 0 18px 40px rgba(42,27,61,.14); }
+.badge { position: absolute; top: -14px; right: 20px; background: var(--saffron); color: var(--plum); font-weight: 700; font-size: .8rem; padding: 4px 12px; border-radius: 999px; }
+.price { font: 800 2.4rem var(--font-head); color: var(--plum); margin: 8px 0 14px; }
+.price span { font: 500 .9rem var(--font-body); color: var(--muted); }
+.pack ul { list-style: none; padding: 0; margin-bottom: 24px; flex: 1; }
+.pack li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+
+/* Quotes */
+.quotes { max-width: 760px; min-height: 150px; position: relative; }
+.quote { display: none; }
+.quote.active { display: block; animation: fade .5s ease; }
+.quote blockquote { font: 700 clamp(1.5rem, 3vw, 2.2rem)/1.25 var(--font-head); color: var(--plum); }
+.quote figcaption { margin-top: 16px; color: var(--muted); }
+.dots { display: flex; gap: 10px; margin-top: 26px; }
+.dots button { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--plum); background: transparent; cursor: pointer; padding: 0; }
+.dots button.active { background: var(--plum); }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Contact */
+.contact { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; background: var(--mist); }
+.contact-info p { color: var(--muted); margin: 14px 0 24px; max-width: 46ch; }
+.info-list { list-style: none; padding: 0; }
+.info-list li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.info-list strong { display: inline-block; width: 70px; color: var(--plum); }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; background: var(--white); padding: 30px; border-radius: 20px; border: 1px solid var(--line); align-content: start; }
+.full { grid-column: 1 / -1; }
+.field label { display: block; font-weight: 700; font-size: .92rem; margin-bottom: 6px; }
+input, select, textarea { width: 100%; font: 400 1rem var(--font-body); padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--white); color: var(--ink); }
+input:focus, select:focus, textarea:focus { border-color: var(--plum); outline: none; box-shadow: 0 0 0 3px rgba(244,166,42,.45); }
+.field.invalid input, .field.invalid select, .field.invalid textarea { border-color: #b3261e; }
+.error { display: block; min-height: 1.1em; margin-top: 4px; color: #b3261e; font-size: .85rem; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-status { font-weight: 700; min-height: 1.4em; }
+.form-status.ok { color: #1b6e3c; }
+.form-status.err { color: #b3261e; }
+
+/* Footer */
+.footer { display: flex; flex-wrap: wrap; gap: 14px 30px; justify-content: space-between; align-items: center; padding: 28px 5vw; background: var(--plum); color: #cfc6e0; }
+.footer .brand { color: var(--white); font-size: 1.3rem; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero, .contact { grid-template-columns: 1fr; }
+  .hero { padding-top: 48px; }
+  .nav-toggle { display: block; }
+  .nav { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--white); border-bottom: 1px solid var(--line); padding: 8px 5vw 18px; display: none; }
+  .nav.open { display: flex; }
+  .nav a { padding: 12px 0; }
+  .nav .btn { margin-top: 10px; }
+  .section { padding: 64px 5vw; }
+}
+@media (max-width: 560px) {
+  .form { grid-template-columns: 1fr; padding: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
+
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top">Evora<span>Events</span></a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    <nav id="nav" class="nav">
+      <a href="#services">Services</a>
+      <a href="#process">How it works</a>
+      <a href="#events">Our events</a>
+      <a href="#packages">Packages</a>
+      <a href="#stories">Stories</a>
+      <a class="btn btn-small" href="#contact">Book a consultation</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Your event, planned down to the last candle.</h1>
+        <p class="lead">Evora designs and runs weddings, conferences, launches and family celebrations. One planner, one budget, no surprises on the day.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#contact">Get a free quote</a>
+          <a class="btn btn-ghost" href="#events">See recent events</a>
+        </div>
+        <ul class="hero-stats">
+          <li><strong data-count="850">0</strong> events delivered</li>
+          <li><strong data-count="12">0</strong> years planning</li>
+          <li><strong data-count="98" data-suffix="%">0</strong> clients rebook</li>
+        </ul>
+      </div>
+
+      <aside class="estimator" aria-labelledby="est-title">
+        <h2 id="est-title">Quick budget estimate</h2>
+        <p class="muted">Get a rough figure in ten seconds. Final quotes follow your consultation.</p>
+        <label for="est-type">Event type</label>
+        <select id="est-type">
+          <option value="180">Wedding</option>
+          <option value="95">Corporate event</option>
+          <option value="70">Birthday party</option>
+          <option value="120">Product launch</option>
+          <option value="85">Private dinner</option>
+        </select>
+        <label for="est-guests">Guests: <output id="est-guests-out">100</output></label>
+        <input type="range" id="est-guests" min="10" max="500" step="10" value="100">
+        <label class="check"><input type="checkbox" id="est-decor"> Premium decor and lighting</label>
+        <label class="check"><input type="checkbox" id="est-photo"> Photo and video coverage</label>
+        <div class="est-result" aria-live="polite">
+          <span>Estimated budget</span>
+          <strong id="est-total">$0</strong>
+        </div>
+        <a class="btn btn-block" href="#contact" id="est-cta">Request this quote</a>
+      </aside>
+    </section>
+
+    <section class="section" id="services">
+      <div class="section-head">
+        <h2>What we plan</h2>
+        <p>Pick a single service or hand us the whole event.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card"><h3>Weddings</h3><p>Venue, vendors, decor, guest flow and the run-of-show on the day, handled by a dedicated planner.</p></article>
+        <article class="card"><h3>Corporate events</h3><p>Conferences, offsites, galas and award nights with registration, AV and speaker logistics.</p></article>
+        <article class="card"><h3>Private celebrations</h3><p>Birthdays, anniversaries and family gatherings that feel personal, not catalogue-made.</p></article>
+        <article class="card"><h3>Product launches</h3><p>Press-ready staging, guest lists and live-stream setups for brands going public.</p></article>
+        <article class="card"><h3>Catering and menus</h3><p>Tasting sessions, dietary planning and service staff from our vetted caterers.</p></article>
+        <article class="card"><h3>Decor and lighting</h3><p>Concept boards, florals, staging and lighting built around your theme and venue.</p></article>
+      </div>
+    </section>
+
+    <section class="section tinted" id="process">
+      <div class="section-head">
+        <h2>How planning works</h2>
+        <p>Four steps from first call to the final thank-you.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Consultation</h3><p>A free 30-minute call to hear your vision, date and budget.</p></li>
+        <li><h3>Proposal</h3><p>A itemised plan with venue options, vendors and a clear timeline within 5 days.</p></li>
+        <li><h3>Preparation</h3><p>We book, coordinate and rehearse. You get a shared checklist and weekly updates.</p></li>
+        <li><h3>Event day</h3><p>Our on-site team runs everything so you can be a guest at your own event.</p></li>
+      </ol>
+    </section>
+
+    <section class="section" id="events">
+      <div class="section-head">
+        <h2>Recent and upcoming events</h2>
+        <p>Filter by the kind of event you are planning.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter events">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="wedding">Weddings</button>
+        <button class="chip" data-filter="corporate">Corporate</button>
+        <button class="chip" data-filter="private">Private</button>
+      </div>
+      <div class="grid grid-3" id="event-list"></div>
+    </section>
+
+    <section class="section tinted" id="packages">
+      <div class="section-head">
+        <h2>Packages</h2>
+        <p>Starting points. Every package is adjusted to your event.</p>
+      </div>
+      <div class="grid grid-3 packages">
+        <article class="card pack">
+          <h3>Essential</h3>
+          <p class="price">$1,500<span> from</span></p>
+          <ul><li>Planning consultation</li><li>Vendor shortlist</li><li>Day-of coordinator</li><li>Up to 50 guests</li></ul>
+          <a class="btn btn-ghost btn-block" href="#contact" data-pack="Essential">Choose Essential</a>
+        </article>
+        <article class="card pack featured">
+          <span class="badge">Most booked</span>
+          <h3>Signature</h3>
+          <p class="price">$4,800<span> from</span></p>
+          <ul><li>Full planning and budgeting</li><li>Decor and lighting design</li><li>On-site team of 4</li><li>Up to 150 guests</li></ul>
+          <a class="btn btn-block" href="#contact" data-pack="Signature">Choose Signature</a>
+        </article>
+        <article class="card pack">
+          <h3>Grand</h3>
+          <p class="price">$9,500<span> from</span></p>
+          <ul><li>Everything in Signature</li><li>Travel and guest accommodation</li><li>Photo and video team</li><li>Up to 400 guests</li></ul>
+          <a class="btn btn-ghost btn-block" href="#contact" data-pack="Grand">Choose Grand</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="stories">
+      <div class="section-head">
+        <h2>Kind words from clients</h2>
+      </div>
+      <div class="quotes" id="quotes">
+        <figure class="quote active"><blockquote>They handled 240 guests and a rain delay without us noticing a thing.</blockquote><figcaption>Sara and Bilal, wedding</figcaption></figure>
+        <figure class="quote"><blockquote>Our annual summit ran on time for the first time in five years.</blockquote><figcaption>Hina Malik, Operations Director</figcaption></figure>
+        <figure class="quote"><blockquote>My parents' 40th anniversary was exactly what we imagined, and the budget held.</blockquote><figcaption>Usman Tariq, private celebration</figcaption></figure>
+      </div>
+      <div class="dots" id="quote-dots" role="tablist" aria-label="Choose testimonial"></div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="contact-info">
+        <h2>Tell us about your event</h2>
+        <p>Send the details and a planner will reply within one working day with next steps and a consultation time.</p>
+        <ul class="info-list">
+          <li><strong>Email</strong> hello@evoraevents.com</li>
+          <li><strong>Phone</strong> +92 300 000 0000</li>
+          <li><strong>Studio</strong> Gulgasht Colony, Multan</li>
+          <li><strong>Hours</strong> Mon to Sat, 10:00 to 18:00</li>
+        </ul>
+      </div>
+
+      <form id="inquiry-form" class="form" novalidate>
+        <div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" required><small class="error" data-for="name"></small></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><small class="error" data-for="email"></small></div>
+        <div class="field"><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel"><small class="error" data-for="phone"></small></div>
+        <div class="field"><label for="eventType">Event type</label>
+          <select id="eventType" name="eventType" required>
+            <option value="">Choose one</option><option>Wedding</option><option>Corporate event</option><option>Birthday party</option><option>Product launch</option><option>Private dinner</option><option>Other</option>
+          </select><small class="error" data-for="eventType"></small></div>
+        <div class="field"><label for="date">Event date</label><input id="date" name="date" type="date" required><small class="error" data-for="date"></small></div>
+        <div class="field"><label for="guests">Number of guests</label><input id="guests" name="guests" type="number" min="1" max="5000" required><small class="error" data-for="guests"></small></div>
+        <div class="field full"><label for="budget">Budget range (optional)</label>
+          <select id="budget" name="budget"><option value="">Not sure yet</option><option>Under $2,000</option><option>$2,000 to $5,000</option><option>$5,000 to $10,000</option><option>Over $10,000</option></select></div>
+        <div class="field full"><label for="message">What are you planning?</label><textarea id="message" name="message" rows="4" required></textarea><small class="error" data-for="message"></small></div>
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-block full" type="submit" id="submit-btn">Send my request</button>
+        <p class="form-status full" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="brand">Evora<span>Events</span></p>
+    <p>&copy; <span id="year"></span> Evora Events. All rights reserved.</p>
+    <a href="#top">Back to top</a>
+  </footer>
+
+  <script>
+(() => {
+  'use strict';
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+  // Footer year
+  $('#year').textContent = new Date().getFullYear();
+
+  // Mobile menu
+  const toggle = $('.nav-toggle'), nav = $('#nav');
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  $$('#nav a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', false); }));
+
+  // Count-up stats (runs once when hero stats are visible)
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $$('[data-count]').forEach(el => {
+    const target = +el.dataset.count, suffix = el.dataset.suffix || '+';
+    if (reduce) { el.textContent = target + suffix; return; }
+    const start = performance.now(), dur = 1400;
+    const tick = now => {
+      const p = Math.min((now - start) / dur, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + (p === 1 ? suffix : '');
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+
+  // Budget estimator
+  const type = $('#est-type'), guests = $('#est-guests'), decor = $('#est-decor'), photo = $('#est-photo');
+  const money = n => '$' + (Math.round(n / 50) * 50).toLocaleString('en-US');
+  function estimate() {
+    $('#est-guests-out').textContent = guests.value;
+    let total = +type.value * +guests.value;
+    if (decor.checked) total *= 1.25;
+    if (photo.checked) total += 1200;
+    $('#est-total').textContent = money(total);
+  }
+  [type, guests, decor, photo].forEach(el => el.addEventListener('input', estimate));
+  estimate();
+  $('#est-cta').addEventListener('click', () => {
+    const map = { 180: 'Wedding', 95: 'Corporate event', 70: 'Birthday party', 120: 'Product launch', 85: 'Private dinner' };
+    $('#eventType').value = map[type.value];
+    $('#guests').value = guests.value;
+    $('#budget').value = '';
+  });
+
+  // Events list + filter
+  const events = [
+    { t: 'The Malik Wedding', c: 'wedding', d: 'Oct 2026', l: 'Multan', n: '240 guests, outdoor mehndi and reception.' },
+    { t: 'Annual Leadership Summit', c: 'corporate', d: 'Nov 2026', l: 'Lahore', n: '600 delegates, 3 stages, live translation.' },
+    { t: 'Golden Anniversary Dinner', c: 'private', d: 'Dec 2026', l: 'Multan', n: '80 guests, family-style menu and live music.' },
+    { t: 'Aurora Phone Launch', c: 'corporate', d: 'Jan 2027', l: 'Islamabad', n: 'Press event with live-stream and demo floor.' },
+    { t: 'Sana and Ali Nikkah', c: 'wedding', d: 'Feb 2027', l: 'Bahawalpur', n: '150 guests, floral ceiling and candlelit dinner.' },
+    { t: 'Rania\'s 30th Birthday', c: 'private', d: 'Mar 2027', l: 'Multan', n: 'Rooftop party for 60 with themed cocktail bar.' }
+  ];
+  const label = { wedding: 'Wedding', corporate: 'Corporate', private: 'Private' };
+  const list = $('#event-list');
+  function renderEvents(filter = 'all') {
+    list.innerHTML = '';
+    events.filter(e => filter === 'all' || e.c === filter).forEach(e => {
+      const a = document.createElement('article');
+      a.className = 'event';
+      a.innerHTML = `<div class="event-top ${e.c}"><span class="date"></span><span class="tag"></span></div>
+        <div class="event-body"><h3></h3><p class="loc"></p><p class="note"></p></div>`;
+      $('.date', a).textContent = e.d;
+      $('.tag', a).textContent = label[e.c];
+      $('h3', a).textContent = e.t;
+      $('.loc', a).textContent = e.l;
+      $('.note', a).textContent = e.n;
+      list.appendChild(a);
+    });
+  }
+  renderEvents();
+  $$('.chip').forEach(btn => btn.addEventListener('click', () => {
+    $$('.chip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderEvents(btn.dataset.filter);
+  }));
+
+  // Package buttons prefill the message
+  $$('[data-pack]').forEach(a => a.addEventListener('click', () => {
+    const m = $('#message');
+    if (!m.value) m.value = `I'm interested in the ${a.dataset.pack} package. `;
+  }));
+
+  // Testimonials
+  const quotes = $$('.quote'), dots = $('#quote-dots');
+  let qi = 0, timer;
+  quotes.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', 'Testimonial ' + (i + 1));
+    b.addEventListener('click', () => { show(i); restart(); });
+    dots.appendChild(b);
+  });
+  function show(i) {
+    qi = i;
+    quotes.forEach((q, n) => q.classList.toggle('active', n === i));
+    $$('button', dots).forEach((b, n) => b.classList.toggle('active', n === i));
+  }
+  function restart() { clearInterval(timer); if (!reduce) timer = setInterval(() => show((qi + 1) % quotes.length), 6000); }
+  show(0); restart();
+
+  // Booking form
+  const form = $('#inquiry-form'), status = $('#form-status'), btn = $('#submit-btn');
+  const dateInput = $('#date');
+  const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  dateInput.min = today.toISOString().slice(0, 10);
+
+  function setError(name, msg) {
+    const field = form.elements[name].closest('.field');
+    field.classList.toggle('invalid', !!msg);
+    $(`.error[data-for="${name}"]`).textContent = msg || '';
+  }
+  function check(data) {
+    const e = {};
+    if (data.name.trim().length < 2) e.name = 'Enter your full name.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) e.email = 'Enter a valid email address.';
+    if (data.phone && !/^[0-9+\-()\s]{7,20}$/.test(data.phone)) e.phone = 'Enter a valid phone number.';
+    if (!data.eventType) e.eventType = 'Choose an event type.';
+    if (!data.date || data.date < dateInput.min) e.date = 'Choose a future date.';
+    if (!(+data.guests >= 1 && +data.guests <= 5000)) e.guests = 'Enter a guest count from 1 to 5000.';
+    if (data.message.trim().length < 10) e.message = 'Tell us a little more (at least 10 characters).';
+    return e;
+  }
+  const names = ['name', 'email', 'phone', 'eventType', 'date', 'guests', 'message'];
+  names.forEach(n => form.elements[n].addEventListener('blur', () => {
+    const errs = check(Object.fromEntries(new FormData(form)));
+    setError(n, errs[n]);
+  }));
+
+  form.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    status.className = 'form-status full'; status.textContent = '';
+    const data = Object.fromEntries(new FormData(form));
+    const errs = check(data);
+    names.forEach(n => setError(n, errs[n]));
+    const first = names.find(n => errs[n]);
+    if (first) { form.elements[first].focus(); return; }
+
+    btn.disabled = true; btn.textContent = 'Sending...';
+    try {
+      if (data.website) { form.reset(); return; } // bot honeypot
+      const record = { id: 'EV-' + Date.now().toString(36).toUpperCase(), ...data, status: 'new', createdAt: new Date().toISOString() };
+      delete record.website;
+      let saved = false;
+      try {
+        const db = window.claude && await window.claude.use('db');
+        if (db) { await db.collection('inquiries').doc(record.id).set(record); saved = true; }
+      } catch (e) { /* fall back below */ }
+      if (!saved) {
+        try {
+          const k = 'evora-inquiries';
+          const all = JSON.parse(localStorage.getItem(k) || '[]');
+          all.push(record); localStorage.setItem(k, JSON.stringify(all)); saved = true;
+        } catch (e) { /* storage blocked */ }
+      }
+      if (!saved) throw new Error('Saving is unavailable right now.');
+      status.classList.add('ok');
+      status.textContent = `Request sent. Your reference is ${record.id}. We will reply within one working day.`;
+      form.reset();
+    } catch (err) {
+      status.classList.add('err');
+      status.textContent = 'We could not send your request. ' + (err.message || '') + ' Please try again or email hello@evoraevents.com.';
+    } finally {
+      btn.disabled = false; btn.textContent = 'Send my request';
+    }
+  });
+})();
+
+</script>
+</body>
+</html>
